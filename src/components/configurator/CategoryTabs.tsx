@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import type { Category } from "@/lib/types";
 
@@ -20,6 +21,13 @@ export function CategoryTabs({
   /** Shown per tab so the bar reflects what is already in the setup. */
   counts: Partial<Record<Category, number>>;
 }) {
+  const tabRefs = useRef<Partial<Record<Category, HTMLButtonElement | null>>>({});
+
+  function moveFocus(next: Category) {
+    onChange(next);
+    tabRefs.current[next]?.focus();
+  }
+
   return (
     <div
       role="tablist"
@@ -32,6 +40,9 @@ export function CategoryTabs({
         return (
           <button
             key={tab.id}
+            ref={(element) => {
+              tabRefs.current[tab.id] = element;
+            }}
             role="tab"
             id={`tab-${tab.id}`}
             aria-selected={selected}
@@ -41,9 +52,17 @@ export function CategoryTabs({
             onKeyDown={(event) => {
               const index = TABS.findIndex((t) => t.id === active);
               if (event.key === "ArrowRight") {
-                onChange(TABS[(index + 1) % TABS.length].id);
+                event.preventDefault();
+                moveFocus(TABS[(index + 1) % TABS.length].id);
               } else if (event.key === "ArrowLeft") {
-                onChange(TABS[(index - 1 + TABS.length) % TABS.length].id);
+                event.preventDefault();
+                moveFocus(TABS[(index - 1 + TABS.length) % TABS.length].id);
+              } else if (event.key === "Home") {
+                event.preventDefault();
+                moveFocus(TABS[0].id);
+              } else if (event.key === "End") {
+                event.preventDefault();
+                moveFocus(TABS[TABS.length - 1].id);
               }
             }}
             className={cn(

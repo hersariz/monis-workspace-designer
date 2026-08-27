@@ -150,10 +150,10 @@ cents (so `$3.20 + $2.40` lands on `$5.60`), the compatibility rules, preset
 application, and the localStorage parser — which is fed malformed input, unknown
 products and out-of-range values, and has to repair or reject each without throwing.
 
-Alongside it, a Playwright script drives the real browser through the full flow —
-change desk, change chair, add a second screen, add an accessory, open the summary,
-close it with Escape — asserting the preview actually changes and that focus returns
-correctly. It runs against production, not just localhost.
+Final release QA drives a real browser through the full flow — change desk, change
+chair, add a second screen, add an accessory, open the summary, close it with Escape —
+asserting that the preview changes and focus returns correctly. It runs against
+production, not just localhost.
 
 ## What I would do next
 
